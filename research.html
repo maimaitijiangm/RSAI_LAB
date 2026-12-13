@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · RSAI Lab</title>
+<meta name="claude:search" content="Multi-page website for a university research lab working on remote sensing and artificial intelligence for agriculture. Pages cover research themes, web tools, projects, team, publications by year, courses and outreach, and how to join. Crop greens and wheat gold with an aerial field-patchwork illustration.">
+<meta name="description" content="Research themes of the RSAI Lab.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<section class="banner"><div class="wrap"><h1>Research</h1><p>We develop algorithms, models, and operational digital tools and apps for multiscale remote and proximal sensing, linking ground measurements, UAS and satellite observations through geospatial data, AI and simulation modeling to support decision making by producers, breeders, agronomists and land managers.</p></div></section>
+<section>
+  <div class="wrap">
+    <div class="grid2 g4" id="themes"></div>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <h2>Facilities &amp; data</h2>
+    <p class="lead">Platforms, sensors and data streams that support our research.</p>
+    <div class="fac">
+      <div><b>UAS platforms &amp; sensors</b><span>Multirotor UAS, including the DJI M300, DJI Phantom and Inspired Flight IF800 TOMCAT, with RGB, multispectral, hyperspectral and thermal sensors; a WingtraOne Gen I VTOL platform with a multispectral sensor; and, arriving soon, a Freefly Alta X with an L-band radiometer and two VTOL drones with LiDAR sensors.</span></div>
+      <div><b>Satellite data streams</b><span>Harmonized Landsat–Sentinel (HLS), PlanetScope, Sentinel-1 SAR and other multisource time series.</span></div>
+      <div><b>Proximal imaging</b><span>Smartphone, portable-microscope and benchtop hyperspectral imaging for low-cost, high-throughput phenotyping.</span></div>
+      <div><b>Field research</b><span>Plot- and field-scale trials with wheat, oat, corn and soybean breeders and agronomists across South Dakota.</span></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="site.js"></script>
+<script>
+{
+const ICON={"uas": "M8 20h14M15 12v8M4 12h22", "sat": "M6 24l9-16 9 16M15 8v-4", "prox": "M9 5h12v20H9zM13 21h4M15 10a3 3 0 1 0 0 .1", "tree": "M15 4l7 9h-4l5 7H7l5-7H8zM15 20v6"};
+const themes=[
+ ['uas','UAS + AI high-throughput plant phenotyping','End-to-end deep learning, multimodal data fusion, and transfer learning and domain adaptation make UAS phenotyping more accurate and transferable across fields, seasons and varieties.',['Grain yield, protein and test weight prediction','Phenomic and genomic prediction for breeding','Disease severity (FHB, bacterial leaf streak), tiller density, corn stand and tassels','Crop biomass, LAI and N, P, K estimation']],
+ ['sat','Multiscale remote sensing for agricultural and environmental monitoring, modeling and mapping for decision making','UAS retrievals act as spatially continuous reference surfaces for calibrating and validating satellite models from subfield to regional scales, supporting intelligent field management.',['Optical–SAR fusion for crop damage mapping','Wheat tiller density mapping from UAS to satellite','Crop progress, soil moisture and in-season yield forecasting','Foundation-model embeddings for yield estimation']],
+ ['prox','Low-cost proximal imaging for biological discovery','Smartphone, portable-microscope and benchtop hyperspectral imaging with computer vision replace manual counting, visual scoring and costly laboratory assays.',['Wheat spike, spikelet and kernel detection','FHB severity and Fusarium-damaged kernel assessment','DON estimation in wheat flour; stomatal traits','Image-based grading of specialty coffee beans']],
+ ['tree','UAS and satellite forest monitoring, biomass and carbon','Multiscale UAS, satellite and AI methods to retrieve tree parameters and map above-ground biomass and carbon stocks, supporting forest conservation and carbon-credit (REDD+) projects.',['Tree height and forest biomass mapping','Swamp and peatland extent mapping in the Democratic Republic of the Congo','Invasive tree species distribution (Russian olive)','Urban tree species classification from multisensor UAS data']]
+];
+const card=([k,t,d,l],more)=>`<article class="theme"><svg width="44" height="44" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#24593f"/><path d="${ICON[k]}" fill="none" stroke="#e9c46a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${t}</h3><p>${d}</p>${more?'<a class="more" href="research.html">Learn more →</a>':`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`}</article>`;
+document.getElementById('themes').innerHTML=themes.map(t=>card(t,false)).join('');
+}
+</script>
+</body>
+</html>

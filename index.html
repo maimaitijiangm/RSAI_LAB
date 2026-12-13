@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSAI Lab</title>
+<meta name="claude:search" content="Multi-page website for a university research lab working on remote sensing and artificial intelligence for agriculture. Pages cover research themes, web tools, projects, team, publications by year, courses and outreach, and how to join. Crop greens and wheat gold with an aerial field-patchwork illustration.">
+<meta name="description" content="Remote Sensing and Agricultural Intelligence (RSAI) Lab, Department of Geography & Geospatial Sciences, South Dakota State University.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="htext">
+        <div class="aff">Department of Geography &amp; Geospatial Sciences · South Dakota State University</div>
+        <h1>Remote Sensing and Agricultural Intelligence (RSAI) Lab</h1>
+        <p>We integrate satellite, UAS and proximal imaging with AI to make crop and vegetation monitoring, modeling and plant phenotyping more precise, efficient and transferable — supporting sustainable, profitable agriculture and food security.</p>
+        <div class="btns"><a class="btn y" href="research.html">Explore our research</a><a class="btn o" href="https://wheatai.net">Try WheatAI</a></div>
+    </div>
+    <img class="hero-img" src="hero.jpg" alt="Multiscale imaging from satellite to field, AI-powered analysis, and actionable information for decision making" width="1500" height="439">
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>What we do</h2>
+    <p class="lead">An integrated research program spanning proximal, UAS and satellite scales, translating remote sensing and AI advances into practical tools for producers, breeders, agronomists and land managers.</p>
+    <div class="grid2 g4" id="themes"></div>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <h2>Tools &amp; platforms</h2>
+    <p class="lead">We package our models as web platforms so stakeholders can use them directly.</p>
+    <div class="grid2 t4" id="toolList"></div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="cta"><div><h2>Join the RSAI Lab</h2><p>We welcome students and researchers interested in remote sensing, UAS, computer vision and AI for agriculture and the environment.</p></div><a class="btn g" href="join.html">Opportunities →</a></div>
+  </div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="site.js"></script>
+<script>
+{
+const ICON={"uas": "M8 20h14M15 12v8M4 12h22", "sat": "M6 24l9-16 9 16M15 8v-4", "prox": "M9 5h12v20H9zM13 21h4M15 10a3 3 0 1 0 0 .1", "tree": "M15 4l7 9h-4l5 7H7l5-7H8zM15 20v6"};
+const themes=[
+ ['uas','UAS + AI high-throughput plant phenotyping','End-to-end deep learning, multimodal data fusion, and transfer learning and domain adaptation make UAS phenotyping more accurate and transferable across fields, seasons and varieties.',['Grain yield, protein and test weight prediction','Phenomic and genomic prediction for breeding','Disease severity (FHB, bacterial leaf streak), tiller density, corn stand and tassels','Crop biomass, LAI and N, P, K estimation']],
+ ['sat','Multiscale remote sensing for agricultural and environmental monitoring, modeling and mapping for decision making','UAS retrievals act as spatially continuous reference surfaces for calibrating and validating satellite models from subfield to regional scales, supporting intelligent field management.',['Optical–SAR fusion for crop damage mapping','Wheat tiller density mapping from UAS to satellite','Crop progress, soil moisture and in-season yield forecasting','Foundation-model embeddings for yield estimation']],
+ ['prox','Low-cost proximal imaging for biological discovery','Smartphone, portable-microscope and benchtop hyperspectral imaging with computer vision replace manual counting, visual scoring and costly laboratory assays.',['Wheat spike, spikelet and kernel detection','FHB severity and Fusarium-damaged kernel assessment','DON estimation in wheat flour; stomatal traits','Image-based grading of specialty coffee beans']],
+ ['tree','UAS and satellite forest monitoring, biomass and carbon','Multiscale UAS, satellite and AI methods to retrieve tree parameters and map above-ground biomass and carbon stocks, supporting forest conservation and carbon-credit (REDD+) projects.',['Tree height and forest biomass mapping','Swamp and peatland extent mapping in the Democratic Republic of the Congo','Invasive tree species distribution (Russian olive)','Urban tree species classification from multisensor UAS data']]
+];
+const card=([k,t,d,l],more)=>`<article class="theme"><svg width="44" height="44" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#24593f"/><path d="${ICON[k]}" fill="none" stroke="#e9c46a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${t}</h3><p>${d}</p>${more?'<a class="more" href="research.html">Learn more →</a>':`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`}</article>`;
+const tools=[
+ ['WheatAI v1.0','AI-powered high-throughput wheat phenotyping platform for spike, spikelet, kernel and disease traits from imagery. 80+ registered users and nearly 25,000 visits.','Publicly available','https://wheatai.net','Open wheatai.net'],
+ ['Wheat Tiller Density Mapper (Wheat-TDM)','Satellite-data and AI-based subfield, fine-scale wheat tiller density mapping.','Prototype','http://34.173.28.190:8102/','Open Wheat-TDM'],
+ ['AI-Assisted Crop Damage Mapper (AI-CDM)','Satellite- and AI-based fine-scale, subfield mapping of crop damage caused by extreme weather events, particularly hail and high winds.','Prototype','http://34.173.28.190:8101/','Open AI-CDM'],
+ ['OatAI','AI-driven high-throughput phenotyping of oat traits for breeding, developed in partnership with General Mills.','In development','','']
+];
+const toolCard=([t,d,s,u,l])=>`<article class="tool"><span class="tag${s==='Publicly available'?' live':''}">${s}</span><h3>${t}</h3><p>${d}</p>${u?`<a href="${u}">${l} →</a>`:''}</article>`;
+const $=id=>document.getElementById(id);
+$('stats').innerHTML=[['65+','peer-reviewed publications since 2015'],['6,500+','Google Scholar citations'],['19','extramural awards since 2021'],['100+','conference presentations since 2015'],['25,000','visits to WheatAI.net']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
+$('themes').innerHTML=themes.map(t=>card(t,true)).join('');
+$('toolList').innerHTML=tools.map(toolCard).join('');
+}
+</script>
+</body>
+</html>

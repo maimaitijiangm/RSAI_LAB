@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications · RSAI Lab</title>
+<meta name="claude:search" content="Multi-page website for a university research lab working on remote sensing and artificial intelligence for agriculture. Pages cover research themes, web tools, projects, team, publications by year, courses and outreach, and how to join. Crop greens and wheat gold with an aerial field-patchwork illustration.">
+<meta name="description" content="Publications of the RSAI Lab, organized by year.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<section class="banner"><div class="wrap"><h1>Publications</h1><p>Peer-reviewed journal articles, conference proceedings, preprints and datasets from 2015 to the present, organized by year.</p></div></section>
+<section>
+  <div class="wrap">
+    <p class="lead">Lab director in bold; lab students and alumni underlined; * corresponding author. For citation metrics, see <a href="https://scholar.google.com/citations?user=qBvigigAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+    <nav class="yearnav" id="yearnav" aria-label="Jump to year"></nav>
+    <div id="pubList"></div>
+  </div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="site.js"></script>
+<script>
+{
+const M='<b>Maimaitijiang, M.</b>', MS='<b>Maimaitijiang, M.*</b>';
+const pubs=[
+ [2026,'J',`<u>Janjua, U.</u>, ${MS}, Zhang, H., &amp; Osterloh, K. Subfield-scale maize yield estimation using AlphaEarth Foundations embeddings and attention-based deep learning.`,'Science of Remote Sensing, 100547'],
+ [2026,'J',`Kaushal, S., ${MS}, <u>Subedi, S.</u>, Thapa, S., <u>Janjua, U.</u>, Koupal, D.J., Singh, M., Kaur, K., Kumar, P., Sitaula, P.R., <u>Billah, M.M.</u>, Harder, J., <u>Irshad, M.A.</u>, &amp; Sehgal, S.K.* High-throughput estimation of wheat tiller density using UAV-derived spectral-textural features and attention-based deep learning.`,'Smart Agricultural Technology, 102521'],
+ [2026,'J',`Lamichhane, M., Mehan, S., Mankin, K.R., Trooien, T., ${M}, &amp; Rekabdarkolaee, H.M. Explainable machine learning reveals water-related drivers of sub-field dryland wheat yield variability.`,'European Journal of Agronomy, 128296'],
+ [2026,'J',`Kaushal, S., <u>Billah, M.M.</u>, Singh, M., Koupal, D., Sitaula, P.R., Halder, J., Sidhu, J., ${M}, &amp; Sehgal, S.K. UAV-based deep transfer learning to improve grain yield prediction in winter wheat across temporal and spatial variability.`,'The Plant Phenome Journal, 9(1), e70085'],
+ [2026,'J',`<u>Ghimire, H.</u>, ${MS}, Thapa, S., Kaushal, S., Koupal, D.J., <u>Billah, M.M.</u>, <u>Poudel, K.</u>, Sehgal, S., Singh, M., <u>Subedi, S.</u>, &amp; Sehgal, S.K. Wheat spike and spikelet detection and counting from high-resolution digital imagery using YOLO with oriented bounding boxes.`,'Scientific Reports'],
+ [2026,'J',`<u>Billah, M.M.</u>, ${MS}, Kaushal, S., Millett, B., Khan, S.N., Halder, J., Kleinjan, J., &amp; Sehgal, S.K.* Predicting wheat yield and grain quality with UAV multispectral imagery and deep learning.`,'Frontiers in Plant Science, 17, 1812052'],
+ [2026,'J',`<u>Janjua, U.</u>, ${MS}, <u>Billah, M.M.</u>, Millett, B., Dorissant, L., Acharya, I., &amp; Kovács, P. Assimilation of UAS remote sensing and deep learning-derived crop parameters into DSSAT model for grain yield prediction.`,'Smart Agricultural Technology, 102101'],
+ [2026,'J',`Ndekelu, L.N., Zhang, H.K., Bwangoy, J.R., Henebry, G.M., ${M}, Zhang, X., Lumbuenamo, R., Liu, P.W., &amp; Gao, L. A time series deep learning algorithm for soil moisture retrieval from Sentinel-1 data using Transformer.`,'Science of Remote Sensing, 100414'],
+ [2026,'J',`Kuruppuarachchi, C., Sher, M.*, Roman, M., ${MS}, Zahid, A., &amp; Amaratunga, K.S.P. Grading of specialty-grade <i>Coffea arabica</i> beans using digital imaging and machine learning.`,'Food Analytical Methods, 19(1), 62'],
+ [2026,'P',`${MS}, <u>Ghimire, H.</u>, Thapa, S., <u>Billah, M.M.</u>, Sehgal, S., Singh, M., Kaushal, S., <u>Poudel, K.</u>, <u>Subedi, S.</u>, <u>Janjua, U.U.R.</u>, <u>Makonga, L.O.</u>, &amp; Sehgal, S.K.* WheatAI v1.0: An AI-powered high-throughput wheat phenotyping platform.`,'arXiv:2601.08863'],
+ [2026,'P',`Sehgal, S., ${MS}, Halder, J., <u>Poudel, K.</u>, <u>Janjua, U.U.R.</u>, <u>Ghimire, H.</u>, &amp; <u>Subedi, S.</u> Spectral-structural fusion for wheat lodging severity assessment using UAS imagery and deep learning.`,'agriRxiv, 20260513869'],
+ [2025,'J',`${MS}, Yabwalo, D., <u>Billah, M.M.</u>, Millett, B., Sehgal, S.K., &amp; Ali, S. Estimating wheat disease severity from high-resolution UAV multispectral imagery using deep learning.`,'Smart Agricultural Technology, 101729'],
+ [2025,'J',`Kemeshi, J., Chang, Y., Yadav, P.K., ${M}, &amp; Reicks, G. Development and evaluation of a multiaxial modular ground robot for estimating soybean phenotypic traits using an RGB-depth sensor.`,'AgriEngineering, 7(3), 76'],
+ [2024,'J',`Saini, D.K., Rana, A., Halder, J., <u>Billah, M.M.</u>, Gill, H.S., Zhang, J., Thapa, S., Ali, S., Turnipseed, B., Glover, K., ${MS}, &amp; Sehgal, S.K.* Rapid estimation of DON content in wheat flour using close-range hyperspectral imaging and machine learning.`,'The Plant Phenome Journal, 7(1), e70001'],
+ [2024,'J',`Khan, S.N., Li, D., &amp; ${M} Using gross primary production data and deep transfer learning for crop yield prediction in the US Corn Belt.`,'International Journal of Applied Earth Observation and Geoinformation, 131, 103965'],
+ [2024,'J',`Kaushal, S., Gill, H.S., <u>Billah, M.M.</u>, Khan, S.N., Halder, J., Bernardo, A., Amand, P.S., Bai, G., Glover, K., ${MS}, &amp; Sehgal, S.K.* Enhancing the potential of phenomic and genomic prediction in winter wheat breeding using high-throughput phenotyping and deep learning.`,'Frontiers in Plant Science, 15, 1410249'],
+ [2024,'J',`Thapa, S., Gill, H.S., Halder, J., Rana, A., Ali, S., ${M}, Gill, U., Bernardo, A., St. Amand, P., Bai, G., &amp; Sehgal, S.K. Integrating genomics, phenomics, and deep learning improves the predictive ability for Fusarium head blight–related traits in winter wheat.`,'The Plant Genome, 17(3), e20470'],
+ [2024,'C',`<u>Janjua, U.R.</u>, ${MS}, Millett, B., Yabwalo, D., Dilmurat, K., <u>Billah, M.M.</u>, Khan, S.N., Shires, M., Sehgal, S.K., &amp; Ali, S. Wheat Fusarium head blight disease severity estimation using UAS multispectral imagery and machine learning.`,'2024 International Conference on Frontiers of Information Technology (FIT), IEEE, pp. 1–6'],
+ [2024,'C',`${MS}, Millett, B., <u>Janjua, U.</u>, Dilmurat, K., Dorissant, L., Acharya, I., &amp; Kovács, P. Simultaneously estimating crop biomass and nutrient parameters using UAS remote sensing and multitask learning.`,'16th International Conference on Precision Agriculture (ICPA), ISPA'],
+ [2023,'J',`Dhakal, R., ${M}, Chang, J., &amp; Caffé, M. Utilizing spectral, structural and textural features for estimating oat above-ground biomass using UAV-based multispectral data and machine learning.`,'Sensors, 23(24), 9708'],
+ [2023,'J',`Luo, D., Zhang, H.K., Houborg, R., Ndekelu, L.M., ${M}, Tran, K.H., &amp; McMaine, J. Utility of daily 3 m Planet Fusion Surface Reflectance data for tillage practice mapping with deep learning.`,'Science of Remote Sensing, 7, 100085'],
+ [2023,'C',`Khan, S.N., ${MS}, Millett, B., Paheding, S., Li, D., Caffé, M., &amp; Kovács, P. Simultaneously estimating crop yield and seed composition using multitask learning from UAV multispectral data.`,'IGARSS 2023, IEEE, pp. 2771–2774'],
+ [2023,'C',`${MS}, Millett, B., Paheding, S., Khan, S.N., Dilmurat, K., Reyes, A.A., &amp; Kovács, P. Estimating crop grain yield and seed composition using deep learning from UAV multispectral data.`,'IGARSS 2023, IEEE, pp. 3546–3549'],
+ [2022,'J',`Dilmurat, K., Sagan, V., ${M}, Moose, S., &amp; Fritschi, F.B. Estimating crop seed composition using machine learning from multisensory UAV data.`,'Remote Sensing, 14(19), 4786'],
+ [2022,'J',`Khan, S.N., Li, D., &amp; ${M} A geographically weighted random forest approach to predict corn yield in the US Corn Belt.`,'Remote Sensing, 14(12), 2843'],
+ [2022,'J',`Sharma, P., Leigh, L., Chang, J., ${M}, &amp; Caffé, M. Above-ground biomass estimation in oats using UAV remote sensing and machine learning.`,'Sensors, 22(2), 601'],
+ [2021,'J',`Hartling, S., Sagan, V., &amp; ${M} Urban tree species classification using UAV-based multi-sensor data fusion and machine learning.`,'GIScience &amp; Remote Sensing, 58(8), 1250–1275'],
+ [2021,'J',`Cota, G., Sagan, V., ${M}, &amp; Freeman, K. Forest conservation with deep learning: a deeper understanding of human geography around the Betampona Nature Reserve, Madagascar.`,'Remote Sensing, 13(17), 3495'],
+ [2021,'J',`Sagan, V., ${M}, Sidike, P., Bhadra, S., Gosselin, N., Burnette, M., Demieville, J., Hartling, S., LeBauer, D., Newcomb, M., Pauli, D., Peterson, K.T., Shakoor, N., Stylianou, A., Zender, C., &amp; Mockler, T. Data-driven artificial intelligence for calibration of hyperspectral big data.`,'IEEE Transactions on Geoscience and Remote Sensing, 1–20'],
+ [2021,'J',`Adrian, J., Sagan, V., &amp; ${M} Sentinel SAR-optical fusion for crop type mapping using deep learning and Google Earth Engine.`,'ISPRS Journal of Photogrammetry and Remote Sensing, 175, 215–235'],
+ [2021,'J',`Sagan, V., ${M}, et al. Crop yield prediction using multitemporal WorldView-3 and Planet satellite images and deep learning.`,'ISPRS Journal of Photogrammetry and Remote Sensing, 174, 265–281'],
+ [2021,'J',`Hartling, S., Sagan, V., ${M}, et al. Estimating tree-related power outages for regional utility network using airborne LiDAR data and spatial statistics.`,'International Journal of Applied Earth Observation and Geoinformation, 100, 102330'],
+ [2021,'J',`Nguyen, C., Sagan, V., Maimaitiyiming, M., ${M}, Bhadra, S., &amp; Kwasniewski, M.T. Early detection of plant viral disease using hyperspectral imaging and deep learning.`,'Sensors, 21(3), 742'],
+ [2021,'C',`${M}, Sagan, V., &amp; Fritschi, F.B. Crop yield prediction using satellite/UAV synergy and machine learning.`,'IGARSS 2021, IEEE, pp. 6276–6279'],
+ [2021,'C',`${M}, Sagan, V., Bhadra, S., Nguyen, C., Mockler, T., &amp; Shakoor, N. A fully automated and fast approach for canopy cover estimation using high-resolution remote sensing imagery.`,'ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences, V-3-2021, 219–226'],
+ [2020,'J',`${M}, Sagan, V., Sidike, P., Hartling, S., Esposito, F., &amp; Fritschi, F.B. Soybean yield prediction from UAV using multimodal data fusion and deep learning.`,'Remote Sensing of Environment, 237, 111599'],
+ [2020,'J',`${M}, Sagan, V., Sidike, P., Daloye, A., Erkbol, H., &amp; Fritschi, F.B. Crop monitoring using satellite/UAV data fusion and machine learning.`,'Remote Sensing, 12(9), 1357'],
+ [2020,'J',`Sagan, V., Peterson, K.T., ${M}, Sidike, P., Sloan, J., Greeling, B.A., Maalouf, S., &amp; Adams, C. Monitoring inland water quality using remote sensing: potential and limitations of spectral indices, bio-optical simulations, machine learning and cloud computing.`,'Earth-Science Reviews, 103187'],
+ [2020,'J',`Bhadra, S., Sagan, V., ${M}, Maimaitiyiming, M., Newcomb, M., Shakoor, N., &amp; Mockler, T. Quantifying leaf chlorophyll concentration of sorghum from hyperspectral data using derivative calculus and machine learning.`,'Remote Sensing, 12(13), 2082'],
+ [2020,'J',`Maimaitiyiming, M., Sagan, V., Sidike, P., ${M}, Miller, A.J., &amp; Kwasniewski, M. Leveraging very high spatial resolution hyperspectral and thermal UAV imageries for characterizing diurnal grapevine physiology.`,'Remote Sensing, 12(19), 3216'],
+ [2020,'C',`${M}, Sagan, V., Erkbol, H., Adrian, J., Newcomb, M., LeBauer, D., Pauli, D., Shakoor, N., &amp; Mockler, T. UAV-based sorghum growth monitoring: a comparative analysis of LiDAR and photogrammetry.`,'ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences, V-3-2020, 489–496'],
+ [2020,'C',`Maimaitiyiming, M., ${M}, et al. Modeling early indicators of grapevine physiology using hyperspectral imaging and partial least squares regression (PLSR).`,'IGARSS 2020, IEEE'],
+ [2020,'D',`LeBauer, D., Maxwell, B., Demieville, J., et al., ${M}, et al. TERRA-REF, an open reference data set from high resolution genomics, phenomics and imaging sensors.`,'Dryad, doi:10.5061/dryad.4b8gtht99'],
+ [2019,'J',`${M}, Sagan, V., Sidike, P., Maimaitiyiming, M., Hartling, S., Peterson, K.T., Maw, M., Shakoor, N., Mockler, T., &amp; Fritschi, F.B. Vegetation Index Weighted Canopy Volume Model for soybean biomass estimation from unmanned aerial system-based RGB imagery.`,'ISPRS Journal of Photogrammetry and Remote Sensing, 151, 27–41'],
+ [2019,'J',`Sidike, P., Sagan, V., ${M}, Maimaitiyiming, M., Shakoor, N., Burken, J., Mockler, T., &amp; Fritschi, F.B. dPEN: Deep Progressively Expanded Network for mapping of heterogeneous agricultural landscape using WorldView-3 imagery.`,'Remote Sensing of Environment, 221, 756–772'],
+ [2019,'J',`Sagan, V., ${M}, Sidike, P., Eblimit, K., Peterson, K.T., Hartling, S., Esposito, F., Khanal, K., Newcomb, M., Pauli, D., Ward, R., Fritschi, F., Shakoor, N., &amp; Mockler, T. UAV-based high-resolution thermal imaging for vegetation monitoring and plant phenotyping using ICI 8640 P, FLIR Vue Pro R 640 and thermoMap cameras.`,'Remote Sensing, 11(3), 330'],
+ [2019,'J',`Hartling, S., Sagan, V., Sidike, P., ${M}, &amp; Carron, J. Urban tree species classification using a WorldView-2/3 and LiDAR data fusion approach and deep learning.`,'Sensors, 19(6), 1284'],
+ [2019,'J',`Gosselin, N., Sagan, V., Maimaitiyiming, M., Fishman, J., Belina, K., Podleski, A., ${M}, Bashir, A., Balakrishna, J., &amp; Dixon, A. Using visual ozone damage scores and spectroscopy to quantify soybean responses to background ozone.`,'Remote Sensing, 12(1), 93'],
+ [2019,'J',`Babaeian, E., Sidike, P., Newcomb, M.S., ${M}, White, S.A., Demieville, J., &amp; Sagan, V. A new optical remote sensing technique for high-resolution mapping of soil moisture.`,'Frontiers in Big Data, 2, 37'],
+ [2019,'J',`Muhammad, W., Esposito, F., ${M}, Sagan, V., &amp; Bonaiuti, E. Polly: a tool for rapid data integration and analysis in support of agricultural research and education.`,'Internet of Things, 100141'],
+ [2019,'J',`Numbere, A.O., &amp; ${M} Mapping of nypa palm invasion of mangrove forest using low-cost and high-resolution UAV digital imagery in the Niger Delta, Nigeria.`,'Current Trends in Forest Research'],
+ [2019,'C',`Sagan, V., ${M}, Sidike, P., Maimaitiyiming, M., Erkbol, H., Hartling, S., Peterson, K.T., Peterson, J., Burken, J., &amp; Fritschi, F. UAV/satellite multiscale data fusion for crop monitoring and early stress detection.`,'International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences, XLII-2/W13'],
+ [2018,'J',`Sidike, P., Sagan, V., Qumsiyeh, M., ${M}, Essa, A., &amp; Asari, V. Adaptive trigonometric transformation function with image contrast and color enhancement: application to unmanned aerial system imagery.`,'IEEE Geoscience and Remote Sensing Letters, 15(3), 404–408'],
+ [2018,'J',`${M}, &amp; Alimujiang, K. Spatial-temporal change of Urumqi urban land use and land cover based on grid cell approach.`,'Transactions of the Chinese Society of Agricultural Engineering, 34(1), 210–216'],
+ [2018,'J',`Ziji, E., Alimujiang, K., &amp; ${M} Temporal and spatial variations of urban land cover/land use based on grid element in northwest arid city of China.`,'Arid Land Geography, 41(3), 625–633'],
+ [2018,'C',`Sidike, P., Sagan, V., Asari, V., &amp; ${M} A multicomponent-based volumetric directional pattern for texture feature extraction from hyperspectral imagery.`,'Pattern Recognition and Tracking XXIX, SPIE, 10649, 1064910'],
+ [2017,'J',`${M}, Ghulam, A., Sidike, P., Hartling, S., Maimaitiyiming, M., Peterson, K., &amp; Burken, J. Unmanned aerial system-based phenotyping of soybean using multisensor data fusion and extreme learning machine.`,'ISPRS Journal of Photogrammetry and Remote Sensing, 134, 43–58'],
+ [2015,'J',`${M}, Ghulam, A., Sandoval, J.O., &amp; Maimaitiyiming, M. Drivers of land cover and land use changes in St. Louis metropolitan area over the past 40 years characterized by remote sensing and census population data.`,'International Journal of Applied Earth Observation and Geoinformation, 35, 161–174'],
+ [2015,'J',`Ghulam, A., Ghulam, O., ${M}, Freeman, K., Porton, I., &amp; Maimaitiyiming, M. Remote sensing based spatial statistics to document tropical rainforest transition pathways.`,'Remote Sensing, 7(5), 6257–6279'],
+ [2015,'J',`Ghulam, A., Fishman, J., Maimaitiyiming, M., Wilkins, J.L., ${M}, Welsh, J., &amp; Grzovic, M. Characterizing crop responses to background ozone in open-air agricultural field by using reflectance spectroscopy.`,'IEEE Geoscience and Remote Sensing Letters, 12(6), 1307–1311'],
+ [2015,'J',`${M}, &amp; Alimujiang, K. Study on land surface characteristics and its relationship with land surface thermal environment of typical city in arid region.`,'Ecology and Environmental Sciences, 24(11), 1865–1871']
+];
+const TYPE={J:'Journal',C:'Conference',P:'Preprint',D:'Dataset'};
+const years=[...new Set(pubs.map(p=>p[0]))];
+document.getElementById('yearnav').innerHTML=years.map(y=>`<a href="#y${y}">${y}</a>`).join('');
+document.getElementById('pubList').innerHTML=years.map(y=>`<h3 class="year" id="y${y}">${y}</h3><ol class="pubs">${pubs.filter(p=>p[0]===y).map(([,t,a,j])=>`<li><span class="ptype">${TYPE[t]}</span>${a} <em>${j}</em>.</li>`).join('')}</ol>`).join('');
+}
+</script>
+</body>
+</html>

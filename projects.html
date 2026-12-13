@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · RSAI Lab</title>
+<meta name="claude:search" content="Multi-page website for a university research lab working on remote sensing and artificial intelligence for agriculture. Pages cover research themes, web tools, projects, team, publications by year, courses and outreach, and how to join. Crop greens and wheat gold with an aerial field-patchwork illustration.">
+<meta name="description" content="Sponsored research projects of the RSAI Lab.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<section class="banner"><div class="wrap"><h1>Projects</h1><p>Selected current and recent sponsored projects led by or involving the RSAI Lab, funded by federal agencies, industry, commodity groups and SDSU.</p></div></section>
+<section>
+  <div class="wrap">
+    <div class="proj" id="projList"></div>
+    <h3 style="margin-top:48px">Sponsors &amp; partners</h3>
+    <div class="partners" id="partners"></div>
+  </div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="site.js"></script>
+<script>
+{
+const projects=[
+ ['USDA · USWBSI','AI-powered smart tool for rapid assessment of wheat FHB and FDK for breeders and producers (2026–2030)'],
+ ['General Mills, Inc.','OatAI: AI-driven high-throughput phenotyping of oat traits for breeding applications (2026–2029)'],
+ ['USDA NIFA AFRI','Dual-purpose beardless winter wheat for the Northern Great Plains (2026–2030)'],
+ ['USDA ARS','Wheat Resiliency Initiative: AI-assisted phenotyping platform for wheat stem sawfly resistance traits (2026–2030)'],
+ ['USDA SARE','Wheat tiller density mapping tool (Wheat-TDM) using multiscale remote sensing (2025–2027)'],
+ ['South Dakota Wheat Commission','AI-powered wheat yield early forecasting tool for nutrient management and marketing (2024–2026)'],
+ ['NASA','High spatiotemporal resolution soil moisture retrieval using deep learning fusion of multimodal satellite data (2024–2027)'],
+ ['Wildlife Works Carbon LLC','Swamp and peatland extent mapping in the Democratic Republic of the Congo in support of REDD+ projects (2024–2027)'],
+ ['USDA NIFA AFRI','Operational near-real-time monitoring of crop progress and condition from geostationary and HLS time series (2023–2027)'],
+ ['NSF EPSCoR','Advancement of Microbial Technologies for Sustainable Agriculture (AMiTSA) (2023–2027)'],
+ ['Bureau of Land Management','Current and future distributions of invasive Russian olive in Wyoming (2023–2025)'],
+ ['NASA EPSCoR','AI-powered near-real-time crop damage detection using multimodal satellite remote sensing (2022–2024)']
+];
+document.getElementById('projList').innerHTML=projects.map(([s,t])=>`<div><b>${s}</b><p>${t}</p></div>`).join('');
+document.getElementById('partners').innerHTML=['USDA NIFA','USDA ARS','USDA SARE','U.S. Wheat & Barley Scab Initiative','NASA','NSF','General Mills','South Dakota Wheat Commission','SD Nutrient Research & Education Council','Wildlife Works Carbon','Bureau of Land Management'].map(p=>`<span>${p}</span>`).join('');
+}
+</script>
+</body>
+</html>

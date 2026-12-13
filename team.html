@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team · RSAI Lab</title>
+<meta name="claude:search" content="Multi-page website for a university research lab working on remote sensing and artificial intelligence for agriculture. Pages cover research themes, web tools, projects, team, publications by year, courses and outreach, and how to join. Crop greens and wheat gold with an aerial field-patchwork illustration.">
+<meta name="description" content="Members and alumni of the RSAI Lab.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<section class="banner"><div class="wrap"><h1>Team</h1><p>Graduate students, researchers and alumni of the RSAI Lab.</p></div></section>
+<section>
+  <div class="wrap">
+    <div class="pi">
+      <div class="av" id="piav" aria-hidden="true">MM</div>
+      <div>
+        <h3>Dr. Maitiniyazi Maimaitijiang</h3>
+        <div class="role">Lab Director · Assistant Professor, Department of Geography &amp; Geospatial Sciences</div>
+        <p>Dr. Maimaitijiang's research focuses on satellite, UAS and proximal remote sensing, geospatial data science and AI for crop and vegetation monitoring, modeling and high-throughput plant phenotyping. Before joining SDSU in 2021, he was a postdoctoral research fellow and remote sensing &amp; imagery scientist at the Saint Louis University Geospatial Institute. He serves as an associate editor for <em>Frontiers in Plant Science</em> and <em>Remote Sensing Applications: Society and Environment</em>, and is affiliated with the <a href="https://arise-institute.github.io/">ARISE Research Cluster</a> and the Geospatial Sciences Center of Excellence.</p>
+        <div class="edu">
+          <div><b>PhD, Environmental Sciences &amp; GIS</b><span>Saint Louis University, 2020</span></div>
+        </div>
+        <div class="links"><a href="https://scholar.google.com/citations?user=qBvigigAAAAJ&amp;hl=en">Google Scholar</a><a href="https://orcid.org/0000-0001-6153-1583">ORCID</a><a href="https://www.sdstate.edu/directory/maitiniyazi-maimaitijiang">SDSU profile</a><a href="mailto:Maitiniyazi.Maimaitijiang@sdstate.edu">Email</a></div>
+      </div>
+    </div>
+    <h3 class="sub">Graduate students</h3>
+    <div class="people" id="people"></div>
+    <h3 class="sub">Alumni</h3>
+    <div class="alum" id="alumni"></div>
+  </div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="site.js"></script>
+<script>
+{
+// To add a photo: put the image in the "photos" folder and set its file name below, e.g. 'photos/billah.jpg'.
+const PI_PHOTO='photos/maimaitijiang.jpg';
+const people=[
+ ['Mohammad Maruf Billah','','PhD candidate, Geospatial Science & Engineering','High-resolution remote sensing and transferable deep learning for crop monitoring and yield forecasting. Dissertation defended November 2026; graduating December 2026.','1st (2023) and 2nd (2024) place, SD Geography Convention'],
+ ['Ubaid Janjua','','PhD candidate, Geospatial Science & Engineering','Coupling remote sensing, crop growth simulation and deep learning for crop monitoring and modeling.','Four competitive travel awards (USDA AG2PI, S1069, AGU, ICPA)'],
+ ['Santosh Subedi','photos/subedi.jpg','PhD student, Geospatial Science & Engineering','Large-scale crop damage detection and mapping with optical–SAR fusion and deep learning.','2nd place posters, SD Geography Convention (2023) and AAG-GPRM (2024)'],
+ ['Lise-Olga Makonga','','MS student, GIS','UAS imagery and Vision Transformers for crop health assessment.',''],
+ ['Chetan Regmi','','MS student, GIS','Development of an operational crop yield forecasting system.','3rd place paper, AAG-GPRM (2026)'],
+ ['Jagannath Paudyal','','MS student, GIS','AI and computer vision for OatAI: high-throughput phenotyping of oat traits for breeding.','']
+];
+const alumni=[
+ ['Hillson Ghimire','MS 2026 — AI-based wheat spike phenotyping. Now PhD student, Rice University.'],
+ ['Kushal Poudel','MS 2026 — Gap-adaptive CNN-Transformer models for early yield forecasting. Now a PhD student at SDSU.'],
+ ['Muhammad Ali Irshad','MS 2025 — Satellite–UAS synergy for canopy cover mapping. Now GIS Analyst & UAS Specialist, Wonderful Orchards.'],
+ ['Santosh Subedi','MS 2025 — Continuing in the lab as a PhD student.']
+];
+const av=(n,p)=>p?`<img src="${p}" alt="">`:ini(n);
+if(PI_PHOTO)document.getElementById('piav').innerHTML=av('',PI_PHOTO);
+document.getElementById('people').innerHTML=people.map(([n,p,r,d,a])=>`<article class="person"><div class="av" aria-hidden="true">${av(n,p)}</div><div><h3>${n}</h3><div class="role">${r}</div><p>${d}</p>${a?`<p class="aw"><b>Award:</b> ${a}</p>`:''}</div></article>`).join('');
+document.getElementById('alumni').innerHTML=alumni.map(([n,d])=>`<div><b>${n}</b><span>${d}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
